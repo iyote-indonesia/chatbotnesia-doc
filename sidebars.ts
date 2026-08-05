@@ -47,6 +47,11 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "tutorial-basics/cara-connect-akun-whatsapp-business",
+          label: "WhatsApp Business",
+        },
+        {
+          type: "doc",
           id: "tutorial-basics/cara-connect-akun-instagram",
           label: "Instagram",
         },
