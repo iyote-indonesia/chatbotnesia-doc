@@ -55,6 +55,11 @@ const sidebars: SidebarsConfig = {
           id: "tutorial-basics/cara-connect-akun-instagram",
           label: "Instagram",
         },
+        {
+          type: "doc",
+          id: "tutorial-basics/cara-connect-akun-telegram",
+          label: "Telegram",
+        },
       ],
     },
     {
