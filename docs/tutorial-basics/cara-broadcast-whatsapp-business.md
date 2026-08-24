@@ -8,93 +8,106 @@ Tutorial ini menjelaskan cara membuat template dan menjalankan broadcast menggun
 
 ## Masuk ke halaman Broadcast
 
-Masuk ke halaman **Broadcast** melalui menu di samping.
-
-![Menu Broadcast](../../static/panduan/broadcast-whatsapp-business/step-01.jpeg)
+Masuk ke halaman **Broadcast** melalui menu di samping, lalu pastikan tab **Template Message** aktif.
 
 ## Buat template message
 
-Pada halaman Broadcast, pilih tab **Template Message**, kemudian klik tombol **Create Template** untuk membuat template baru.
+Pada halaman Broadcast, pilih tab **Template Message**, kemudian klik tombol **+ Create Template**.
 
 ![Create Template](../../static/panduan/broadcast-whatsapp-business/step-01.jpeg)
 
-Kemudian pilih bagian **WhatsApp Business**.
+Pada bagian **Channel**, pilih **WhatsApp Business**, lalu klik **Next**.
 
 ![Pilih WhatsApp Business](../../static/panduan/broadcast-whatsapp-business/step-02.jpeg)
 
-Pilih **Create New Template in Meta** pada tampilan **WhatsApp Business Template**.
+Pada tampilan **WhatsApp Business Template**, pilih tab **Create New Template in Meta**. Isi **Template Name**, **Language**, dan **Category** sesuai kebutuhan, lalu klik **Continue**.
 
-![Create New Template in Meta](../../static/panduan/broadcast-whatsapp-business/step-03.jpeg)
+:::tip
+**Template Name** hanya boleh memakai huruf kecil, angka, dan underscore (contoh: `contoh1`).
+:::
 
-Pada bagian **Template Name** dan **Category**, isi sesuai kebutuhan, kemudian pilih **Continue**.
-
-![Template Name dan Category](../../static/panduan/broadcast-whatsapp-business/step-04.jpeg)
+![Template Name dan Category](../../static/panduan/broadcast-whatsapp-business/step-03.jpeg)
 
 ## Isi konten template
 
-Pada Step 3 terdapat beberapa fitur yaitu **Header Type**, **Body Text**, **Footer Text**, **Button**, dan **Template Preview**. Isi template sesuai kebutuhan.
+Pada Step 3 terdapat beberapa fitur yaitu **Header Type**, **Body Text**, **Footer Text**, **Button**, dan **Template Preview**. Sesuaikan template sesuai kebutuhan.
 
-Pada bagian **Header Type**, pilih opsi **Image Header**, kemudian upload foto yang akan dikirim pada bagian **Upload Image**.
+Pada bagian **Header Type**, pilih opsi **Image Header**, kemudian upload foto yang akan dikirim pada bagian **Upload image (required for review)**.
 
-![Header Type dan Upload Image](../../static/panduan/broadcast-whatsapp-business/step-05.jpeg)
+![Header Type dan Upload Image](../../static/panduan/broadcast-whatsapp-business/step-04.jpeg)
 
-Pada bagian **Body Text**, isi pesan yang akan dibagikan. Sebagai contoh, tambahkan variable `{{nama}}` agar pesan menyesuaikan penerima. Untuk penulisan variable wajib menggunakan tanda `{{ }}`.
+Pada bagian **Body Text**, isi pesan yang akan dibagikan. Sebagai contoh, tambahkan variable `{{nama}}` agar pesan menyesuaikan penerima. Penulisan variable wajib menggunakan tanda `{{ }}`.
 
-![Body Text dengan Variable](../../static/panduan/broadcast-whatsapp-business/step-06.jpeg)
+![Body Text dengan Variable](../../static/panduan/broadcast-whatsapp-business/step-05.jpeg)
 
-Pada bagian **Button** (opsional), pilih fitur **URL Button**, ubah bagian **Button Text** dengan custom text seperti "Baca Selengkapnya" atau sesuai kebutuhan. Kemudian paste link atau URL yang ingin dicantumkan. Jika template sudah sesuai, pilih **Create Template**.
+Pada bagian **Button** (opsional), klik **+ Add Button**, pilih **URL Button**, lalu ubah **Button Label** dengan teks custom seperti `Baca Selengkapnya`. Paste link atau URL yang ingin dicantumkan. Jika template sudah sesuai, klik **Create Template**.
 
-![URL Button](../../static/panduan/broadcast-whatsapp-business/step-07.jpeg)
+![URL Button](../../static/panduan/broadcast-whatsapp-business/step-06.jpeg)
 
 ## Import template dari Meta
 
-Setelah template terbuat, pilih **Create Template** lagi untuk kembali ke halaman **Template Message**, kemudian pilih **Import from Existing Template**. Klik tombol **Fetch Templates from Meta** untuk melihat daftar template yang sudah dibuat.
+Setelah template terbuat di Meta, kembali ke tab **Template Message**, lalu klik **+ Create Template** lagi. Pilih **WhatsApp Business**, kemudian buka tab **Import from Existing Template**.
 
-![Import Template dari Meta](../../static/panduan/broadcast-whatsapp-business/step-08.jpeg)
+Pilih **WhatsApp Business Platform**, lalu klik **Fetch Templates from Meta** untuk melihat daftar template yang sudah dibuat.
 
-Pada daftar template yang sudah dibuat ada beberapa keterangan status:
+![Fetch Templates from Meta](../../static/panduan/broadcast-whatsapp-business/step-07.jpeg)
 
-- **APPROVED**: Template yang sudah dikonfirmasi oleh Meta dan siap digunakan
-- **REJECTED**: Template ditolak oleh Meta karena tidak sesuai dengan ketentuan Meta
+Pada daftar template terdapat beberapa keterangan status:
+
+- **APPROVED**: Template sudah dikonfirmasi oleh Meta dan siap digunakan
+- **REJECTED**: Template ditolak oleh Meta karena tidak sesuai ketentuan
 - **PENDING**: Template sedang dalam masa peninjauan oleh Meta
 
-Pilih template yang berstatus **APPROVED** karena sudah siap digunakan, kemudian klik **Save Template to Local Database**.
+Pilih template yang berstatus **APPROVED**.
 
-![Simpan Template APPROVED](../../static/panduan/broadcast-whatsapp-business/step-09.jpeg)
+![Daftar template APPROVED / REJECTED](../../static/panduan/broadcast-whatsapp-business/step-08.jpeg)
+
+Jika template memakai foto (label **Requires image**), upload foto pada bagian **Template Attachment**. Setelah itu klik **Save Template to Local Database**.
+
+![Save Template to Local Database](../../static/panduan/broadcast-whatsapp-business/step-09.jpeg)
 
 ## Buat broadcast campaign
 
-Kembali ke halaman **Broadcast**, pilih menu **Broadcast Campaign** pada tab, lalu klik tombol **Create New Campaign**.
+Kembali ke halaman **Broadcast**, pilih tab **Broadcast Campaign**, lalu klik tombol **+ Create New Campaign**.
 
 ![Create New Campaign](../../static/panduan/broadcast-whatsapp-business/step-10.jpeg)
 
 Pada halaman **Create New Campaign**, isi kolom berikut:
 
 - **Campaign Name**
-- Pilih **WhatsApp Business** pada bagian Platform
-- Pilih **Device/Account**
-- Atur **Schedule Date & Time**
-- Pilih template yang akan digunakan
+- **Platform**: pilih **WhatsApp Business**
+- **Device / Account**
+- **Schedule Date & Time** (waktu harus di masa depan)
+- **Select Template Message**: pilih template yang sudah disimpan
 
 ![Form Create Campaign](../../static/panduan/broadcast-whatsapp-business/step-11.jpeg)
 
 ## Siapkan file penerima (CSV)
 
-Download contoh CSV melalui link **Download Example CSV**, kemudian ubah kolom CSV sesuai kebutuhan variable yang ada pada template.
-
-Sebagai contoh, jika template membutuhkan `{{nama}}`, maka di dalam CSV harus ada kolom `phone` (wajib) dan `nama`. Untuk kolom phone, pastikan tambahkan tanda petik satu (`'`) agar nomor tidak berubah saat disimpan.
+Download contoh CSV melalui link **Download Example CSV (phone, nama)** di bagian **Recipients**.
 
 ![Download Example CSV](../../static/panduan/broadcast-whatsapp-business/step-12.jpeg)
 
+Sesuaikan kolom CSV dengan variable yang ada pada template.
+
+Sebagai contoh, jika template membutuhkan `{{nama}}`, maka di dalam CSV harus ada kolom:
+
+- `phone` (wajib) — nomor dalam format internasional, contoh: `628123456789`
+- `nama` — sesuai variable template (tanpa tanda `{{ }}`)
+
+:::warning
+Untuk kolom `phone`, awali nomor dengan tanda petik satu (`'`) agar format nomor tidak berubah saat disimpan di Excel/spreadsheet, contoh: `'628123456789`.
+:::
+
 ![Edit file CSV](../../static/panduan/broadcast-whatsapp-business/step-13.jpeg)
 
-Drop atau pilih file yang sudah diedit sebelumnya pada bagian **Drop CSV/XLS/XLSX here or click to browse**, lalu klik tombol **Create Campaign**.
+Drop atau pilih file yang sudah diedit pada bagian **Drop CSV/XLS/XLSX here or click to browse**, lalu klik tombol **+ Create Campaign**.
 
 ![Upload file CSV](../../static/panduan/broadcast-whatsapp-business/step-14.jpeg)
 
 ## Pantau hasil broadcast
 
-Broadcast akan otomatis terkirim sesuai tanggal dan waktu yang telah diatur sebelumnya dan berstatus **Scheduled**.
+Broadcast akan otomatis terkirim sesuai tanggal dan waktu yang telah diatur, dan berstatus **Scheduled** hingga waktunya tiba.
 
 ![Status Scheduled](../../static/panduan/broadcast-whatsapp-business/step-15.jpeg)
 
