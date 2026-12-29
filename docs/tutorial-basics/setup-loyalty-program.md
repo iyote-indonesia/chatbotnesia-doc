@@ -71,3 +71,19 @@ Klik **Copy Member Card Link** untuk menyalin dan membagikan link kartu member k
 Setelah link dibuka oleh pelanggan, akan muncul **Digital Membership Card** yang menampilkan informasi level member, saldo poin, progres kenaikan level, serta riwayat transaksi poin.
 
 ![Digital Membership Card](../../static/panduan/loyalty-program/step-11.png)
+
+## Video tutorial
+
+Tonton juga panduan video berikut untuk mempelajari cara setup Loyalty Program secara visual:
+
+<iframe
+  width="100%"
+  height="400"
+  src="https://www.youtube.com/embed/us6AhQsa6aQ"
+  title="Tutorial Setup Loyalty Program di ChatbotNesia"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+Atau buka langsung di YouTube: [Tutorial Setup Loyalty Program di ChatbotNesia](https://youtu.be/us6AhQsa6aQ?si=06b6MNjcojfSRtWv)
