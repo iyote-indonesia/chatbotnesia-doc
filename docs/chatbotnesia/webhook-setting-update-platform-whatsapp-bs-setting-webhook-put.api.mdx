@@ -38,7 +38,7 @@ import Heading from "@theme/Heading";
 
 Update webhook setting
 
-Isi `webhook_client_url` dengan URL server client. `webhook_client_settings` memakai `incoming` agar pesan masuk WhatsApp Business diteruskan ke URL itu. Payload yang diterima client adalah ringkasan 4 field (`sender`, `message`, `message_type`, `message_id`), plus `attachment` hanya jika ada media. Lihat WhatsApp Business Incoming Message Webhook.
+`webhook_client_url` adalah Webhook URL lama dan tidak menerima pesan masuk. Pesan masuk dikirim ke `webhook_incoming_url` jika `webhook_client_settings` memuat `incoming`. Payload incoming adalah ringkasan 4 field (`sender`, `message`, `message_type`, `message_id`), plus `attachment` hanya jika ada media. Lihat WhatsApp Business Incoming Message Webhook.
 
 <Heading
   id={"request"}
@@ -56,7 +56,7 @@ Isi `webhook_client_url` dengan URL server client. `webhook_client_settings` mem
 
 <RequestSchema
   title={"Body"}
-  body={{"content":{"application/json":{"schema":{"properties":{"webhook_client_url":{"type":"string","title":"Webhook Client Url"},"webhook_client_settings":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Webhook Client Settings","default":"incoming,tracking"}},"type":"object","required":["webhook_client_url"],"title":"PlatformWhatsappBsUpdateWebhook"}}},"required":true}}
+  body={{"content":{"application/json":{"schema":{"properties":{"webhook_client_url":{"type":"string","title":"Webhook Client Url"},"webhook_incoming_url":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Webhook Incoming Url"},"webhook_client_settings":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Webhook Client Settings","default":"incoming,tracking"}},"type":"object","required":["webhook_client_url"],"title":"PlatformWhatsappBsUpdateWebhook"}}},"required":true}}
 >
   
 </RequestSchema>
@@ -64,7 +64,7 @@ Isi `webhook_client_url` dengan URL server client. `webhook_client_settings` mem
 <StatusCodes
   id={undefined}
   label={undefined}
-  responses={{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"properties":{"success":{"type":"boolean","title":"Success"},"message":{"type":"string","title":"Message"},"data":{"properties":{"webhook_client_url":{"type":"string","title":"Webhook Client Url"},"webhook_client_settings":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Webhook Client Settings","default":"incoming,tracking"}},"type":"object","required":["webhook_client_url"],"title":"PlatformWhatsappBsUpdateWebhook"}},"type":"object","required":["success","message","data"],"title":"PlatformWhatsappBsUpdateWebhookResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"properties":{"detail":{"items":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"}}}}}}
+  responses={{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"properties":{"success":{"type":"boolean","title":"Success"},"message":{"type":"string","title":"Message"},"data":{"properties":{"webhook_client_url":{"type":"string","title":"Webhook Client Url"},"webhook_incoming_url":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Webhook Incoming Url"},"webhook_client_settings":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Webhook Client Settings","default":"incoming,tracking"}},"type":"object","required":["webhook_client_url"],"title":"PlatformWhatsappBsUpdateWebhook"}},"type":"object","required":["success","message","data"],"title":"PlatformWhatsappBsUpdateWebhookResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"properties":{"detail":{"items":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"}}}}}}
 >
   
 </StatusCodes>

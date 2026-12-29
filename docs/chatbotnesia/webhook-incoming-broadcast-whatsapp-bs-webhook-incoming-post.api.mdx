@@ -35,7 +35,7 @@ Webhook yang dikirim ChatbotNesia ke URL client ketika ada pesan masuk baru dari
 
 Ini webhook keluar dari ChatbotNesia ke server client. Path di atas adalah kontrak payload, bukan endpoint yang dipanggil client.
 
-Aktifkan dengan mengisi Webhook URL di dashboard, atau `PUT /platform_whatsapp_bs/setting/webhook` memakai Bearer API Key platform. `webhook_client_settings` harus memuat `incoming`.
+Aktifkan dengan mengisi **Incoming Webhook URL** (`webhook_incoming_url`) di dashboard. `webhook_client_settings` harus memuat `incoming`. Field Webhook URL lama (`webhook_client_url`) tidak menerima pesan masuk.
 
 **Data yang dikirim:**
 - sender: Nomor pengirim
