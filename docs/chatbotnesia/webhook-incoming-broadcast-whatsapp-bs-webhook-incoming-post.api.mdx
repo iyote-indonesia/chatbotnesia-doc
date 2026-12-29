@@ -1,0 +1,113 @@
+---
+id: webhook-incoming-broadcast-whatsapp-bs-webhook-incoming-post
+title: "WhatsApp Business Incoming Message Webhook"
+description: "Webhook yang dikirim ke client ketika ada pesan masuk baru dari WhatsApp Business."
+sidebar_label: "WhatsApp Business Incoming Message Webhook"
+hide_title: true
+hide_table_of_contents: true
+sidebar_class_name: "post api-method"
+info_path: docs/chatbotnesia/chatbot-ai-server
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"WhatsApp Business Incoming Message Webhook"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/broadcast/whatsapp-bs/webhook/incoming"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+Webhook yang dikirim ChatbotNesia ke URL client ketika ada pesan masuk baru dari WhatsApp Business.
+
+Ini webhook keluar dari ChatbotNesia ke server client. Path di atas adalah kontrak payload, bukan endpoint yang dipanggil client.
+
+Aktifkan dengan mengisi Webhook URL di dashboard, atau `PUT /platform_whatsapp_bs/setting/webhook` memakai Bearer API Key platform. `webhook_client_settings` harus memuat `incoming`.
+
+**Data yang dikirim:**
+- sender: Nomor pengirim
+- message: Isi pesan, caption, label tombol, atau preview lokasi
+- message_type: Tipe pesan (`text`, `image`, `audio`, `document`, `video`, `sticker`, `location`, `button`, `interactive`)
+- message_id: ID pesan WhatsApp, untuk menolak duplikat
+- attachment: URL media. Field ini hanya dikirim jika file tersedia. Pesan teks tidak memuat `attachment`.
+
+Contoh pesan teks:
+
+```json
+{
+  "sender": "6281234567890",
+  "message": "Halo, saya mau tanya stok",
+  "message_type": "text",
+  "message_id": "wamid.HBgNNjI4MTIzNDU2Nzg5MBUCABIYFjNFQjA1..."
+}
+```
+
+Contoh pesan gambar:
+
+```json
+{
+  "sender": "6281234567890",
+  "message": "Ini foto produknya",
+  "message_type": "image",
+  "message_id": "wamid.HBgNNjI4MTIzNDU2Nzg5MBUCABIYFjNFQjA2...",
+  "attachment": "https://storage.chatbotnesia.id/media-whatsapp-business/10/3/6281234567890/MEDIA_ID.jpg"
+}
+```
+
+**Implementasi Client (PHP):**
+
+```php
+$data = json_decode(file_get_contents('php://input'), true);
+
+$sender = $data['sender'];
+$message = $data['message'];
+$messageType = $data['message_type'];
+$messageId = $data['message_id'];
+$attachment = $data['attachment'] ?? null;
+
+// simpan atau proses pesan masuk berdasarkan $messageId
+```
+
+Client cukup membalas HTTP 2xx.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"properties":{"sender":{"type":"string","title":"Sender"},"message":{"type":"string","title":"Message"},"message_type":{"type":"string","title":"Message Type"},"message_id":{"type":"string","title":"Message Id"},"attachment":{"type":"string","title":"Attachment"}},"type":"object","required":["sender","message","message_type","message_id"],"title":"WhatsAppBusinessIncomingWebhook"}}},"required":true}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Webhook processed successfully","content":{"application/json":{"schema":{},"example":{"success":true}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"properties":{"detail":{"items":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"}}}}}}
+>
+  
+</StatusCodes>

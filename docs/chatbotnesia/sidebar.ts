@@ -76,6 +76,12 @@ const sidebar: SidebarsConfig = {
           label: "Webhook Setting Update",
           className: "api-method put",
         },
+        {
+          type: "doc",
+          id: "chatbotnesia/webhook-incoming-broadcast-whatsapp-bs-webhook-incoming-post",
+          label: "WhatsApp Business Incoming Message Webhook",
+          className: "api-method post",
+        },
       ],
     },
     {

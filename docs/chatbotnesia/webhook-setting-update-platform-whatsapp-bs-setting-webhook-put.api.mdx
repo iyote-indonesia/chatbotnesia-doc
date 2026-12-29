@@ -38,6 +38,8 @@ import Heading from "@theme/Heading";
 
 Update webhook setting
 
+Isi `webhook_client_url` dengan URL server client. `webhook_client_settings` memakai `incoming` agar pesan masuk WhatsApp Business diteruskan ke URL itu. Payload yang diterima client adalah ringkasan 4 field (`sender`, `message`, `message_type`, `message_id`), plus `attachment` hanya jika ada media. Lihat WhatsApp Business Incoming Message Webhook.
+
 <Heading
   id={"request"}
   as={"h2"}
